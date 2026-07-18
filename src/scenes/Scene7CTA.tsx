@@ -12,9 +12,9 @@ import { sp, blurIn, pulse, sheen, glow } from "../utils/motion";
 
 const SERVICES = ["Web", "Apps", "Automação", "IA", "Software sob medida"];
 const CONTACTS = [
-  { icon: Mail,          label: "Email",    value: "contato@devstudio.com.br", tint: "#3B82F6" },
-  { icon: Globe,         label: "Site",     value: "devstudio.com.br",         tint: "#8B5CF6" },
-  { icon: MessageCircle, label: "WhatsApp", value: "(11) 99999-9999",          tint: "#25D366" },
+  { icon: Mail,          label: "Email",    value: "contato.archtexus@gmail.com", tint: "#3B82F6" },
+  { icon: Globe,         label: "Site",     value: "www.archtexus.com.br",        tint: "#8B5CF6" },
+  { icon: MessageCircle, label: "WhatsApp", value: "(15) 99271-7403",             tint: "#25D366" },
 ];
 
 export const Scene7CTA: React.FC = () => {
@@ -43,7 +43,7 @@ export const Scene7CTA: React.FC = () => {
           </div>
 
           <h1 style={{ margin: 0, fontSize: 96, fontWeight: 900, letterSpacing: "-0.045em", color: C.textHi, lineHeight: 1, marginBottom: 30, ...blurIn(nameS, { y: 40 }) }}>
-            DEVSTUDIO
+            ARCHTEXUS
           </h1>
 
           {/* Serviços em cascata */}
