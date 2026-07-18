@@ -1,5 +1,6 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig, spring } from "remotion";
+import { ShoppingCart, Search, Bot, MapPin, Footprints, Shirt, Backpack, Watch } from "lucide-react";
 import { C } from "../utils/colors";
 import { springs } from "../utils/easings";
 
@@ -51,26 +52,27 @@ const DashboardContent: React.FC<{ frame: number; fps: number; start: number }> 
 
 const EcommerceContent: React.FC<{ frame: number; fps: number; start: number }> = ({ frame, fps, start }) => {
   const products = [
-    { name: "Tênis Pro", price: "R$299", color: C.blue, emoji: "👟" },
-    { name: "Camiseta", price: "R$89",  color: C.emerald, emoji: "👕" },
-    { name: "Mochila",  price: "R$199", color: C.purple, emoji: "🎒" },
-    { name: "Relógio",  price: "R$599", color: C.amber, emoji: "⌚" },
+    { name: "Tênis Pro", price: "R$299", color: C.blue, Icon: Footprints },
+    { name: "Camiseta", price: "R$89",  color: C.emerald, Icon: Shirt },
+    { name: "Mochila",  price: "R$199", color: C.purple, Icon: Backpack },
+    { name: "Relógio",  price: "R$599", color: C.amber, Icon: Watch },
   ];
   return (
     <div style={{ padding: "10px 12px", height: "100%", background: C.white, display: "flex", flexDirection: "column", gap: 10 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ fontSize: 11, fontWeight: 700, color: C.dark, fontFamily: "Inter, sans-serif" }}>Loja Online</div>
-        <div style={{ fontSize: 14 }}>🛒</div>
+        <ShoppingCart size={15} color={C.dark} />
       </div>
-      <div style={{ display: "flex", background: "#F3F4F6", borderRadius: 8, padding: "5px 8px", gap: 4, alignItems: "center" }}>
-        <span style={{ fontSize: 9, color: C.muted, fontFamily: "Inter, sans-serif" }}>🔍  Buscar produtos...</span>
+      <div style={{ display: "flex", background: "#F3F4F6", borderRadius: 8, padding: "5px 8px", gap: 5, alignItems: "center" }}>
+        <Search size={11} color={C.muted} />
+        <span style={{ fontSize: 9, color: C.muted, fontFamily: "Inter, sans-serif" }}>Buscar produtos...</span>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, flex: 1 }}>
         {products.map((p, i) => {
           const s = spring({ frame: frame - start - i * 10, fps, config: springs.bouncy, from: 0, to: 1 });
           return (
             <div key={i} style={{ background: "#F8FAFC", borderRadius: 10, padding: "10px 8px", opacity: Math.min(1, s*2), transform: `translateY(${(1-s)*20}px)` }}>
-              <div style={{ fontSize: 24, textAlign: "center", marginBottom: 5 }}>{p.emoji}</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 8 }}><p.Icon size={22} color={p.color} /></div>
               <div style={{ fontSize: 9, fontWeight: 600, color: C.dark, fontFamily: "Inter, sans-serif", marginBottom: 3 }}>{p.name}</div>
               <div style={{ fontSize: 10, fontWeight: 800, color: p.color, fontFamily: "Inter, sans-serif" }}>{p.price}</div>
             </div>
@@ -85,16 +87,16 @@ const ChatContent: React.FC<{ frame: number; fps: number; start: number }> = ({ 
   const messages = [
     { text: "Olá! Preciso de ajuda com meu pedido #4821", from: "user", delay: 0 },
     { text: "Olá! Estou verificando seu pedido...", from: "bot", delay: 18 },
-    { text: "Seu pedido está em trânsito! Previsão: amanhã até 18h ✅", from: "bot", delay: 36 },
-    { text: "Perfeito, obrigado! 😊", from: "user", delay: 54 },
+    { text: "Seu pedido está em trânsito! Previsão: amanhã até 18h", from: "bot", delay: 36 },
+    { text: "Perfeito, obrigado!", from: "user", delay: 54 },
   ];
   return (
     <div style={{ padding: "10px 12px", height: "100%", background: "#F0F2FF", display: "flex", flexDirection: "column", gap: 8 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 6, background: C.white, borderRadius: 10, padding: "6px 10px" }}>
-        <div style={{ width: 22, height: 22, borderRadius: "50%", background: C.grad.blue, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10 }}>🤖</div>
+        <div style={{ width: 22, height: 22, borderRadius: "50%", background: C.grad.blue, display: "flex", alignItems: "center", justifyContent: "center" }}><Bot size={13} color="white" /></div>
         <div>
           <div style={{ fontSize: 9, fontWeight: 700, color: C.dark, fontFamily: "Inter, sans-serif" }}>Assistente IA</div>
-          <div style={{ fontSize: 7, color: C.emerald, fontFamily: "Inter, sans-serif" }}>● Online</div>
+          <div style={{ fontSize: 7, color: C.emerald, fontFamily: "Inter, sans-serif", display: "flex", alignItems: "center", gap: 3 }}><span style={{ width: 5, height: 5, borderRadius: "50%", background: C.emerald, display: "inline-block" }} />Online</div>
         </div>
       </div>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
@@ -139,7 +141,7 @@ const MapContent: React.FC<{ frame: number; fps: number; start: number }> = ({ f
       </svg>
       {/* Card info */}
       <div style={{ position: "absolute", bottom: 10, left: 10, right: 10, background: "white", borderRadius: 10, padding: "10px 12px", boxShadow: "0 4px 16px rgba(0,0,0,0.15)", opacity: Math.min(1, s*2), transform: `translateY(${(1-s)*30}px)` }}>
-        <div style={{ fontSize: 10, fontWeight: 700, color: C.dark, fontFamily: "Inter, sans-serif" }}>📍 DEVSTUDIO HQ</div>
+        <div style={{ fontSize: 10, fontWeight: 700, color: C.dark, fontFamily: "Inter, sans-serif", display: "flex", alignItems: "center", gap: 4 }}><MapPin size={12} color={C.blue} /> ARCHTEXUS HQ</div>
         <div style={{ fontSize: 8, color: C.muted, fontFamily: "Inter, sans-serif", marginTop: 2 }}>A 2.3 km · 8 min de distância</div>
         <div style={{ marginTop: 6, background: C.grad.blue, borderRadius: 6, padding: "5px 0", textAlign: "center" }}>
           <span style={{ fontSize: 9, fontWeight: 600, color: "white", fontFamily: "Inter, sans-serif" }}>Iniciar Navegação →</span>

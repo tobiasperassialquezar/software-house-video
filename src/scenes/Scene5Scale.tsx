@@ -3,6 +3,7 @@ import { useCurrentFrame, AbsoluteFill, interpolate, Easing } from "remotion";
 import { Background } from "../components/Background";
 import { Glass } from "../components/Glass";
 import { Particles } from "../components/Particles";
+import { Cloud, Server } from "lucide-react";
 import { Caption } from "../components/Caption";
 import { C } from "../utils/colors";
 import { FONT } from "../utils/fonts";
@@ -102,7 +103,11 @@ export const Scene5Scale: React.FC = () => {
                 return (
                   <g key={i} opacity={on} transform={`translate(${nd.x},${nd.y})`}>
                     <circle r={nd.cloud ? 26 : 16} fill={C.ink2} stroke="#22D3EE" strokeWidth={3} style={{ filter: `drop-shadow(0 0 10px #22D3EE)` }} />
-                    <text textAnchor="middle" dy={nd.cloud ? 7 : 6} fontSize={nd.cloud ? 20 : 16}>{nd.cloud ? "☁" : "▣"}</text>
+                    <foreignObject x={nd.cloud ? -13 : -10} y={nd.cloud ? -13 : -10} width={nd.cloud ? 26 : 20} height={nd.cloud ? 26 : 20}>
+                      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        {nd.cloud ? <Cloud size={22} color="#22D3EE" /> : <Server size={15} color="#22D3EE" />}
+                      </div>
+                    </foreignObject>
                     {nd.cloud && <text textAnchor="middle" dy={48} fontSize={18} fill={C.textMid} fontWeight={700} fontFamily={FONT}>{nd.cloud}</text>}
                   </g>
                 );

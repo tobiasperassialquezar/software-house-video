@@ -1,6 +1,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig, AbsoluteFill, spring, interpolate, Easing } from "remotion";
 import { noise2D } from "@remotion/noise";
+import { AlertTriangle, AlertCircle } from "lucide-react";
 import { Caption } from "../components/Caption";
 import { FONT } from "../utils/fonts";
 import { springs } from "../utils/easings";
@@ -59,7 +60,7 @@ const AlertBox: React.FC<{ frame: number }> = ({ frame }) => {
   const blink = Math.sin(frame * 0.5) > 0 ? 1 : 0.4;
   return (
     <div style={{ background: "#2a1414", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, padding: 14 }}>
-      <div style={{ fontSize: 40, opacity: blink }}>⚠️</div>
+      <div style={{ opacity: blink, display: "flex" }}><AlertTriangle size={40} color="#ff8a8a" strokeWidth={2.5} /></div>
       <div style={{ fontSize: 17, color: "#ff8a8a", fontWeight: 800 }}>Erro de sincronização</div>
       <div style={{ fontSize: 13, color: "#c89a9a", textAlign: "center" }}>Os dados não foram salvos.</div>
     </div>
@@ -130,7 +131,7 @@ export const Scene1Chaos: React.FC = () => {
           const sx = interpolate(local, [0, 8], [400, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
           return (
             <div key={i} style={{ position: "absolute", right: 50, top: 150 + i * 90, transform: `translateX(${sx}px)`, background: "#2a1414", border: "1px solid #ff5f5733", borderRadius: 12, padding: "12px 18px", display: "flex", gap: 10, alignItems: "center", boxShadow: "0 10px 30px rgba(0,0,0,0.6)" }}>
-              <span style={{ fontSize: 22 }}>🔴</span>
+              <AlertCircle size={22} color="#ff5f57" strokeWidth={2.5} />
               <span style={{ fontSize: 18, color: "#ffb0b0", fontWeight: 700 }}>Novo alerta</span>
             </div>
           );

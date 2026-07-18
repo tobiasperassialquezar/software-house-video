@@ -1,5 +1,6 @@
 import React from "react";
 import { useCurrentFrame, AbsoluteFill, interpolate, Easing } from "remotion";
+import { BarChart3, Smartphone, ShoppingCart, Bot, Webhook, Database, Footprints, Watch, Headphones, Backpack, Hand } from "lucide-react";
 import { Background } from "../components/Background";
 import { Glass } from "../components/Glass";
 import { Particles } from "../components/Particles";
@@ -10,7 +11,7 @@ import { glow } from "../utils/motion";
 
 const STATION = 840; // distância entre painéis
 const CARD_W = 760;
-const CARD_H = 1040;
+const CARD_H = 900;
 
 // posição da "câmera" (índice fracionário) com paradas e movimentos rápidos
 const camKeys = [0, 38, 48, 86, 96, 134, 144, 182, 192, 230, 240, 290];
@@ -20,10 +21,12 @@ const Chip: React.FC<{ children: React.ReactNode; color: string }> = ({ children
   <span style={{ fontSize: 18, fontWeight: 700, color, background: `${color}1A`, border: `1px solid ${color}44`, borderRadius: 100, padding: "6px 14px" }}>{children}</span>
 );
 
-const PanelHead: React.FC<{ icon: string; title: string; badges: [string, string][] }> = ({ icon, title, badges }) => (
+const PanelHead: React.FC<{ icon: React.ElementType; title: string; badges: [string, string][]; tint: string }> = ({ icon: Icon, title, badges, tint }) => (
   <div style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 28 }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-      <span style={{ fontSize: 44 }}>{icon}</span>
+      <div style={{ width: 64, height: 64, borderRadius: 18, background: `${tint}1A`, border: `1px solid ${tint}44`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Icon size={34} color={tint} strokeWidth={2.2} />
+      </div>
       <div style={{ display: "flex", gap: 8 }}>{badges.map(([t, c]) => <Chip key={t} color={c}>{t}</Chip>)}</div>
     </div>
     <div style={{ fontSize: 46, fontWeight: 900, color: C.textHi, letterSpacing: "-0.03em" }}>{title}</div>
@@ -52,7 +55,7 @@ const UIDashboard: React.FC = () => (
 const UIApp: React.FC = () => (
   <div style={{ display: "flex", justifyContent: "center" }}>
     <div style={{ width: 300, height: 560, borderRadius: 36, background: "#0d0f24", border: "2px solid rgba(255,255,255,0.12)", padding: 18, boxShadow: glow.soft("rgba(139,92,246,0.4)") }}>
-      <div style={{ fontSize: 24, fontWeight: 800, color: C.textHi, marginBottom: 16 }}>Olá, Ana 👋</div>
+      <div style={{ fontSize: 24, fontWeight: 800, color: C.textHi, marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}>Olá, Ana <Hand size={22} color="#F59E0B" /></div>
       {[["Saldo", "R$ 8.240", C.grad.cool], ["Investido", "R$ 3.110", C.grad.green]].map(([l, v, g]) => (
         <div key={l} style={{ background: g as string, borderRadius: 18, padding: "18px 20px", marginBottom: 12 }}>
           <div style={{ fontSize: 16, color: "rgba(255,255,255,0.85)" }}>{l}</div>
@@ -66,21 +69,29 @@ const UIApp: React.FC = () => (
   </div>
 );
 
-const UIEcom: React.FC = () => (
-  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-    {[["👟", "Tênis Pro", "R$ 299"], ["⌚", "Smartwatch", "R$ 899"], ["🎧", "Headphone", "R$ 449"], ["🎒", "Mochila", "R$ 199"]].map(([e, n, p]) => (
-      <div key={n} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 18, padding: 22 }}>
-        <div style={{ fontSize: 52, textAlign: "center", marginBottom: 10 }}>{e}</div>
-        <div style={{ fontSize: 22, color: C.textHi, fontWeight: 700 }}>{n}</div>
-        <div style={{ fontSize: 26, color: C.cyan, fontWeight: 900 }}>{p}</div>
-      </div>
-    ))}
-  </div>
-);
+const UIEcom: React.FC = () => {
+  const items = [
+    { Icon: Footprints, name: "Tênis Pro", price: "R$ 299" },
+    { Icon: Watch, name: "Smartwatch", price: "R$ 899" },
+    { Icon: Headphones, name: "Headphone", price: "R$ 449" },
+    { Icon: Backpack, name: "Mochila", price: "R$ 199" },
+  ];
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      {items.map(({ Icon, name, price }) => (
+        <div key={name} style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 18, padding: 22 }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><Icon size={46} color={C.cyan} strokeWidth={2} /></div>
+          <div style={{ fontSize: 22, color: C.textHi, fontWeight: 700 }}>{name}</div>
+          <div style={{ fontSize: 26, color: C.cyan, fontWeight: 900 }}>{price}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const UIChat: React.FC = () => (
   <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-    {[["Como aumento minhas vendas?", true], ["Analisei seus dados: 3 ações podem subir 27% 📈", false], ["Pode automatizar isso?", true], ["Claro! Já configurei o fluxo ✅", false]].map(([t, user], i) => (
+    {[["Como aumento minhas vendas?", true], ["Analisei seus dados: 3 ações podem subir 27%", false], ["Pode automatizar isso?", true], ["Claro! Já configurei o fluxo", false]].map(([t, user], i) => (
       <div key={i} style={{ display: "flex", justifyContent: user ? "flex-end" : "flex-start" }}>
         <div style={{ maxWidth: "82%", padding: "16px 22px", borderRadius: user ? "20px 20px 4px 20px" : "20px 20px 20px 4px", background: user ? "rgba(255,255,255,0.08)" : C.grad.blue, color: user ? C.textMid : "#fff", fontSize: 24, fontWeight: 500, lineHeight: 1.35, boxShadow: user ? "none" : glow.soft("rgba(59,130,246,0.4)", 0.5) }}>{t as string}</div>
       </div>
@@ -120,12 +131,12 @@ const UIDb: React.FC<{ frame: number }> = ({ frame }) => (
 );
 
 const PANELS = [
-  { icon: "📊", title: "Dashboards", tint: "#3B82F6", badges: [["React", "#22D3EE"], ["Next.js", "#fff"]] as [string, string][], render: () => <UIDashboard /> },
-  { icon: "📱", title: "Apps Mobile", tint: "#8B5CF6", badges: [["React Native", "#22D3EE"]] as [string, string][], render: () => <UIApp /> },
-  { icon: "🛒", title: "E-commerce", tint: "#22D3EE", badges: [["Node.js", "#7DD957"], ["Stripe", "#8B5CF6"]] as [string, string][], render: () => <UIEcom /> },
-  { icon: "🤖", title: "IA Generativa", tint: "#EC4899", badges: [["Python", "#FFD75E"], ["LLM", "#EC4899"]] as [string, string][], render: () => <UIChat /> },
-  { icon: "🔗", title: "APIs", tint: "#10B981", badges: [["Docker", "#5BB8FF"], ["AWS", "#FFB44D"]] as [string, string][], render: () => <UIApi /> },
-  { icon: "🗄️", title: "Banco de dados", tint: "#F59E0B", badges: [["PostgreSQL", "#9DC3E6"], ["K8s", "#5BB8FF"]] as [string, string][], render: (f: number) => <UIDb frame={f} /> },
+  { icon: BarChart3, title: "Dashboards", tint: "#3B82F6", badges: [["React", "#22D3EE"], ["Next.js", "#fff"]] as [string, string][], render: () => <UIDashboard /> },
+  { icon: Smartphone, title: "Apps Mobile", tint: "#8B5CF6", badges: [["React Native", "#22D3EE"]] as [string, string][], render: () => <UIApp /> },
+  { icon: ShoppingCart, title: "E-commerce", tint: "#22D3EE", badges: [["Node.js", "#7DD957"], ["Stripe", "#8B5CF6"]] as [string, string][], render: () => <UIEcom /> },
+  { icon: Bot, title: "IA Generativa", tint: "#EC4899", badges: [["Python", "#FFD75E"], ["LLM", "#EC4899"]] as [string, string][], render: () => <UIChat /> },
+  { icon: Webhook, title: "APIs", tint: "#10B981", badges: [["Docker", "#5BB8FF"], ["AWS", "#FFB44D"]] as [string, string][], render: () => <UIApi /> },
+  { icon: Database, title: "Banco de dados", tint: "#F59E0B", badges: [["PostgreSQL", "#9DC3E6"], ["K8s", "#5BB8FF"]] as [string, string][], render: (f: number) => <UIDb frame={f} /> },
 ];
 
 export const Scene4Capabilities: React.FC = () => {
@@ -142,12 +153,12 @@ export const Scene4Capabilities: React.FC = () => {
 
         {/* trilho de painéis (câmera) */}
         <AbsoluteFill style={{ display: "flex", alignItems: "center", filter: `blur(${blur}px)` }}>
-          <div style={{ position: "absolute", left: 160, transform: `translateX(${-pos * STATION}px)`, display: "flex", gap: STATION - CARD_W }}>
+          <div style={{ position: "absolute", left: 160, top: "50%", transform: `translateX(${-pos * STATION}px) translateY(-50%)`, display: "flex", alignItems: "center", gap: STATION - CARD_W }}>
             {PANELS.map((p, i) => {
               const dist = Math.abs(pos - i);
               return (
                 <div key={i} style={{ width: CARD_W, height: CARD_H, flexShrink: 0, opacity: interpolate(dist, [0, 1.1], [1, 0.25], { extrapolateRight: "clamp" }), transform: `scale(${interpolate(dist, [0, 1], [1, 0.9], { extrapolateRight: "clamp" })})` }}>
-                  <Glass tint={p.tint} radius={32} padding="36px 38px" style={{ height: "100%", boxSizing: "border-box" }}>
+                  <Glass tint={p.tint} radius={32} padding="36px 38px" style={{ height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                     <PanelHead icon={p.icon} title={p.title} badges={p.badges} />
                     {p.render(frame)}
                   </Glass>
